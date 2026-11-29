@@ -16,7 +16,7 @@ old=OLD
 new=NEW
 for name,digest in old.items():
  assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest, 'LIVE DRIFT: '+name
- assert hashlib.sha256((stage/name).read_bytes()).hexdigest()==new[name], 'STAGE MISMATCH: '+name
+ assert hashlib.sha256((stage/name).read_bytes()).hexdigest()==new[name], 'Upload mismatch: '+name
 backup=pathlib.Path('/root/deploy-backups/nh-offer')/stage.name
 backup.mkdir(parents=True)
 for name in old: shutil.copy2(base/name,backup/name)
@@ -31,4 +31,5 @@ except Exception:
  for name in old: shutil.copy2(backup/name,base/name)
  print('ROLLED BACK website files');raise
 '''.replace('STAGE',repr(stage)).replace('OLD',repr(old)).replace('NEW',repr(new))
+compile(script, '<remote-deploy>', 'exec')
 subprocess.run(['ssh',host,'python3 -'],input=script,text=True,check=True)
