@@ -1,0 +1,28 @@
+label,
+.field-label,
+.terms-text-container,
+.terms-text-container p {
+  color: #eef3ea !important;
+}
+input {
+  color: #182018 !important;
+  background: #ffffff !important;
+}
+a {
+  color: #23e0ff !important;
+}
+
+
+/* NH offer mobile-first layout — 2026-11-29. Fields and consent unchanged. */
+#_builder-form.form-builder--wrap .fields-container {display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;column-gap:12px!important}
+#_builder-form.form-builder--wrap .form-field-wrapper {width:100%!important;flex:0 0 100%!important;margin-bottom:10px!important}
+#_builder-form.form-builder--wrap [id$="_first_name_1"],
+#_builder-form.form-builder--wrap [id$="_last_name_2"] {width:calc(50% - 6px)!important;flex:0 0 calc(50% - 6px)!important}
+#_builder-form.form-builder--wrap .nh-offer-heading {font-size:26px!important;margin:6px 0!important}
+#_builder-form.form-builder--wrap .nh-offer-detail {padding-bottom:8px!important;line-height:1.4!important}
+#_builder-form.form-builder--wrap .field-label,
+#_builder-form.form-builder--wrap label[for="email"] {margin-bottom:4px!important}
+#_builder-form.form-builder--wrap .form-builder--btn-submit {margin-top:0!important}
+#_builder-form.form-builder--wrap [id$="_header_6"] p {margin:0!important}
+#_builder-form.form-builder--wrap .form-builder--item input:not([type=checkbox]) {height:45px!important;padding-top:10px!important;padding-bottom:10px!important}
+
