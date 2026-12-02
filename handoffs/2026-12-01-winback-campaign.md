@@ -38,3 +38,18 @@ SUMMARY PASS nh-home-copy 0 fail, 0 warn
 
 ## Pending / next session
 No real contact was submitted or test SMS sent. Handset delivery and the exact rendered date format remain unverified. Ronnie can make one consented claim to check receipt, populated coupon code, expiry 30 days out, and correct workflow history; do not test with customer records. Do not reissue a claim by clearing coupon fields without explicit authorization. Use the original coupon on repeats.
+
+## Follow-up: invisible consent checkmark fixed
+Ronnie reported receiving the test SMS but not seeing a tick after selecting consent. Reproduced: accessibility checked=true while screenshot showed a blank box. Native GHL checkbox computed appearance was none. Fixed only the win-back form HTML style through GHL editor, saved and verified live. Consent wording, required field, workflow gate unchanged. Original first-drink form untouched.
+
+Replaced the existing checkbox accent rule with:
+```css
+#_builder-form input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:#303b34!important;cursor:pointer}
+#_builder-form input[type=checkbox]::before,#_builder-form input[type=checkbox]::after{content:none!important}
+```
+
+Live verification: selecting checkbox produces checked=true with a visible white tick on dark green. Unselecting and clicking Submit with no contact data shows "Please accept the terms and conditions" plus required phone/email messages. No contact submission or SMS sent by agent. Final DOM readback:
+{ appearance: 'checkbox', checked: false, required: 'true' }
+Workflow readback: Terms and Conditions is Yes; workflow Published.
+
+Ronnie has confirmed handset SMS receipt. Exact SMS wording/expiry as received remains to be checked. Temporary viewport override reset; no new mobile-layout claim for this follow-up. GHL-only style change required no VPS deployment.
